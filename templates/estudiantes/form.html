@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}{{ accion }} Estudiante{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h4 class="mb-0">{{ accion }} Estudiante</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="nombre" name="nombre" maxlength="80"
+                               value="{{ estudiante.nombre }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="apellido" class="form-label">Apellido <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="apellido" name="apellido" maxlength="80"
+                               value="{{ estudiante.apellido }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="correo" class="form-label">Correo electrónico <span class="text-danger">*</span></label>
+                        <input type="email" class="form-control" id="correo" name="correo" maxlength="120"
+                               value="{{ estudiante.correo }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="carrera_id" class="form-label">Carrera <span class="text-danger">*</span></label>
+                        <select class="form-select" id="carrera_id" name="carrera_id" required>
+                            <option value="">-- Seleccione una carrera --</option>
+                            {% for c in carreras %}
+                                <option value="{{ c.id }}" {% if estudiante.carrera_id == c.id %}selected{% endif %}>
+                                    {{ c.nombre }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-secondary">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

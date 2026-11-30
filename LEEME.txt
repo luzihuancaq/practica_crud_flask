@@ -1,0 +1,20 @@
+-- Requisitos previos:
+1. python 3.10 o superior
+2. xammp instalado
+
+-- Para poder correr la practica de forma local, seguir los siguientes pasos:
+1. importar la base de datos academico.sql en xampp
+2. abrir en Virtual Studio Code el .zip
+3. crear el entorno virtual e instalar:
+4. verificar que las credenciales coincidad con db.py y la configuracion local
+
+-- Instalacion de entorno y dependencias
+1. abrir una terminal y posicionarse en la raiz del proyecto
+2. crear un entorno virtual propio 
+3. activar el entorno virtual
+4. en la terminal instalar los requerimientos de requirements.txt con: pip install -r requirements.txt
+5. en la terminal ejecutar py app.py
+
+
+y listo...
+c:

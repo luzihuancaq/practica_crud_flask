@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}404 - Página no encontrada{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-1 fw-bold text-danger">404</h1>
+    <h2 class="mb-3">Registro o página no encontrada</h2>
+    <p class="text-muted mb-4">El recurso buscando no existe o fue eliminado.</p>
+    <a href="{{ url_for('listar_carreras') }}" class="btn btn-primary me-2">Ir a Carreras</a>
+    <a href="{{ url_for('listar_estudiantes') }}" class="btn btn-outline-secondary">Ir a Estudiantes</a>
+</div>
+{% endblock %}
